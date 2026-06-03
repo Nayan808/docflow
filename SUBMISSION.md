@@ -54,8 +54,15 @@ bob@docflow.demo   / password123
 
 ## Live deployment
 
-[link to be added after deployment]
+**URL:** https://docflow-iw3mpk6fj-nayan808s-projects.vercel.app
+
+Deployed to Vercel via the Vercel GitHub integration (automatic deploy on push to `main`).
+
+**Important note about the demo deployment:**
+The live deployment uses SQLite in Vercel's `/tmp` directory (writable, per-function-instance). Demo accounts (`alice@docflow.demo`, `bob@docflow.demo`) are automatically seeded on each cold start, so the login flow always works. Documents created in the session may not persist across Vercel function cold starts, but the demo flow is stable within a warm session window.
+
+To run with a persistent database: set `DATABASE_URL` to a Turso or Neon Postgres connection string in the Vercel environment settings.
 
 ## Walkthrough video
 
-[link to be added]
+[Recording in progress — Loom link will be added here]

@@ -81,6 +81,14 @@ For a Postgres database on Railway, change `DATABASE_URL` to a Postgres connecti
 
 Only `.txt` and `.md` (Markdown) files are supported for import, up to 2 MB. Each file is converted into a new editable document. `.docx` support is not included.
 
+## Live demo
+
+**URL:** https://docflow-iw3mpk6fj-nayan808s-projects.vercel.app
+
+Demo accounts:
+- `alice@docflow.demo` / `password123`
+- `bob@docflow.demo` / `password123`
+
 ## Architecture
 
 See [ARCHITECTURE.md](./ARCHITECTURE.md).
