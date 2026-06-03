@@ -11,6 +11,7 @@
     "db:migrate": "npx prisma migrate dev",
     "test": "npx jest --passWithNoTests",
     "setup:secrets": "npx tsx scripts/set-gh-secrets.ts",
+    "git:commit": "npx tsx scripts/git-commit.ts",
     "deploy": "npx tsx scripts/deploy-vercel.ts"
   },
   "dependencies": {
