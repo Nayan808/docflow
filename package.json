@@ -9,11 +9,15 @@
     "lint": "eslint",
     "db:seed": "npx tsx prisma/seed.ts",
     "db:migrate": "npx prisma migrate dev",
-    "test": "npx jest --passWithNoTests"
+    "test": "npx jest --passWithNoTests",
+    "setup:secrets": "npx tsx scripts/set-gh-secrets.ts",
+    "deploy": "npx tsx scripts/deploy-vercel.ts"
   },
   "dependencies": {
     "@libsql/client": "^0.17.3",
+    "@neondatabase/serverless": "^1.1.0",
     "@prisma/adapter-libsql": "^7.8.0",
+    "@prisma/adapter-neon": "^7.8.0",
     "@prisma/client": "^7.8.0",
     "@tailwindcss/typography": "^0.5.19",
     "@tiptap/extension-bullet-list": "^3.24.0",
@@ -29,14 +33,19 @@
     "@tiptap/starter-kit": "^3.24.0",
     "@types/bcryptjs": "^2.4.6",
     "@types/uuid": "^10.0.0",
+    "@types/ws": "^8.18.1",
     "bcryptjs": "^3.0.3",
     "dotenv": "^17.4.2",
     "jose": "^6.2.3",
+    "libsodium-wrappers": "^0.8.4",
     "next": "16.2.7",
     "prisma": "^7.8.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
-    "uuid": "^14.0.0"
+    "tweetnacl": "^1.0.3",
+    "tweetnacl-util": "^0.15.1",
+    "uuid": "^14.0.0",
+    "ws": "^8.21.0"
   },
   "devDependencies": {
     "@jest/globals": "^30.4.1",
