@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  createdAt DateTime @default(now())
+
+  ownedDocuments DocumentShare[] @relation("ShareOwner")
+  documents      Document[]
+  sharedWith     DocumentShare[] @relation("ShareRecipient")
+}
+
+model Document {
+  id        String   @id @default(cuid())
+  title     String
+  content   String   @default("{}")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  ownerId String
+  owner   User   @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  shares DocumentShare[]
+}
+
+model DocumentShare {
+  id         String   @id @default(cuid())
+  createdAt  DateTime @default(now())
+  permission String   @default("edit")
+
+  documentId String
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  sharedById String
+  sharedBy   User   @relation("ShareOwner", fields: [sharedById], references: [id])
+
+  sharedWithId String
+  sharedWith   User   @relation("ShareRecipient", fields: [sharedWithId], references: [id])
+
+  @@unique([documentId, sharedWithId])
+}
